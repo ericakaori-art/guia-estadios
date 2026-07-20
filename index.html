@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Guia de Estádios do Dudu</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --pitch: #1b5e20;
+    --pitch-light: #2e7d32;
+    --pitch-dark: #0d3b13;
+    --grass: #4caf50;
+    --grass-light: #66bb6a;
+    --line: rgba(255,255,255,0.15);
+    --gold: #ffd54f;
+    --gold-dark: #ffb300;
+    --gold-glow: rgba(255,213,79,0.3);
+    --white: #ffffff;
+    --white-dim: rgba(255,255,255,0.7);
+    --white-faint: rgba(255,255,255,0.4);
+    --dark: #0a1f0d;
+    --card-bg: rgba(255,255,255,0.07);
+    --card-border: rgba(255,255,255,0.12);
+    --card-hover: rgba(255,255,255,0.13);
+    --visited-bg: rgba(255,213,79,0.08);
+    --visited-border: rgba(255,213,79,0.4);
+    --check-green: #66bb6a;
+    --sidebar-w: 260px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--pitch-dark);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ========== PITCH BACKGROUND ========== */
+  .pitch-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      linear-gradient(180deg,
+        #0d3b13 0%,
+        #1a5c1f 20%,
+        #1b5e20 40%,
+        #1a5c1f 60%,
+        #175219 80%,
+        #0d3b13 100%
+      );
+    overflow: hidden;
+  }
+  .pitch-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 40px,
+      rgba(255,255,255,0.02) 40px,
+      rgba(255,255,255,0.02) 80px
+    );
+  }
+  .pitch-bg::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 300px; height: 300px;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .pitch-line-h {
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 2px;
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* ========== LAYOUT ========== */
+  .app { position: relative; z-index: 1; display: flex; min-height: 100vh; }
+
+  /* ========== SIDEBAR ========== */
+  .sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: rgba(10,31,13,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid var(--card-border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    z-index: 100;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar-logo {
+    padding: 28px 20px 6px;
+    text-align: center;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .sidebar-logo .logo-icon {
+    font-size: 2.4rem;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .sidebar-logo h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--gold);
+    line-height: 1.1;
+  }
+  .sidebar-logo p {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--white-faint);
+    margin-top: 2px;
+    padding-bottom: 16px;
+  }
+
+  .sidebar-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--card-border);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .sidebar-stat {
+    background: rgba(10,31,13,0.9);
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .sidebar-stat-val {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .sidebar-stat-val.green { color: var(--check-green); }
+  .sidebar-stat-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--white-faint);
+    margin-top: 3px;
+  }
+
+  .sidebar-progress {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .progress-track {
+    background: rgba(255,255,255,0.1);
+    border-radius: 6px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--grass), var(--gold));
+    border-radius: 6px;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .progress-text {
+    font-size: 0.7rem;
+    color: var(--white-faint);
+    margin-top: 6px;
+    text-align: center;
+  }
+
+  .sidebar-nav-title {
+    padding: 16px 20px 8px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--white-faint);
+  }
+
+  .sidebar-nav {
+    padding: 0 12px 12px;
+    flex: 1;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.82rem;
+    color: var(--white-dim);
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+  .nav-item.active {
+    background: rgba(255,213,79,0.12);
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .nav-item .nav-flag { font-size: 1.1rem; min-width: 22px; text-align: center; }
+  .nav-item .nav-count {
+    margin-left: auto;
+    font-size: 0.68rem;
+    background: rgba(255,255,255,0.1);
+    padding: 1px 7px;
+    border-radius: 8px;
+    color: var(--white-faint);
+  }
+  .nav-item.active .nav-count {
+    background: rgba(255,213,79,0.2);
+    color: var(--gold);
+  }
+
+  .nav-divider {
+    height: 1px;
+    background: var(--card-border);
+    margin: 8px 12px;
+  }
+
+  .sidebar-badges {
+    padding: 12px 20px 20px;
+    border-top: 1px solid var(--card-border);
+  }
+  .sidebar-badges h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--white-faint);
+    margin-bottom: 10px;
+  }
+  .badge-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .badge {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    opacity: 0.35;
+    cursor: default;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .badge.unlocked {
+    opacity: 1;
+    border-color: var(--gold);
+    background: rgba(255,213,79,0.15);
+    box-shadow: 0 0 10px var(--gold-glow);
+  }
+  .badge-tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.9);
+    color: var(--white);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.68rem;
+    white-space: nowrap;
+    z-index: 200;
+    pointer-events: none;
+  }
+  .badge:hover .badge-tooltip { display: block; }
+
+  /* ========== MAIN CONTENT ========== */
+  .main {
+    flex: 1;
+    margin-left: var(--sidebar-w);
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  .main-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10,31,13,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .main-header h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    flex: 1;
+  }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+  }
+  .pill {
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    background: transparent;
+    color: var(--white-dim);
+    font-size: 0.75rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pill:hover { border-color: var(--grass-light); color: var(--white); }
+  .pill.active {
+    background: var(--grass);
+    border-color: var(--grass);
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  /* ========== STADIUM LIST ========== */
+  .stadium-list { padding: 20px 28px 40px; }
+
+  .country-block { margin-bottom: 28px; }
+  .country-block-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(255,255,255,0.08);
+  }
+  .country-block-flag { font-size: 1.6rem; }
+  .country-block-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .country-block-counter {
+    margin-left: auto;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    color: var(--white-faint);
+  }
+  .country-block-counter span { color: var(--gold); font-weight: 700; }
+
+  .stadium-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+  }
+  .stadium-card:hover {
+    background: var(--card-hover);
+    border-color: rgba(255,255,255,0.2);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+  }
+  .stadium-card.visited {
+    background: var(--visited-bg);
+    border-color: var(--visited-border);
+  }
+
+  .check-btn {
+    width: 36px; height: 36px; min-width: 36px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 2px;
+    font-size: 0;
+    color: transparent;
+  }
+  .check-btn:hover { border-color: var(--check-green); background: rgba(102,187,106,0.1); }
+  .stadium-card.visited .check-btn {
+    background: var(--check-green);
+    border-color: var(--check-green);
+    box-shadow: 0 0 14px rgba(102,187,106,0.35);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .stadium-info { flex: 1; min-width: 0; }
+  .stadium-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .stadium-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.76rem;
+    color: var(--white-dim);
+    margin-bottom: 4px;
+  }
+  .stadium-meta span { display: flex; align-items: center; gap: 3px; }
+  .stadium-teams {
+    font-size: 0.76rem;
+    color: var(--grass-light);
+  }
+  .stadium-curiosity {
+    font-size: 0.74rem;
+    color: var(--white-dim);
+    margin-top: 6px;
+    line-height: 1.45;
+    display: none;
+    padding: 8px 0 2px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .stadium-card.expanded .stadium-curiosity { display: block; }
+
+  .visit-date-label {
+    font-size: 0.7rem;
+    color: var(--gold);
+    margin-top: 5px;
+    display: none;
+  }
+  .stadium-card.visited .visit-date-label { display: block; }
+
+  /* ========== INTERACTIVE: STARS + COMMENTS ========== */
+  .stadium-interactive {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stadium-card.expanded .stadium-interactive { display: block; }
+
+  .stars-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .stars-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white-faint);
+    min-width: 65px;
+  }
+  .stars-row {
+    display: flex;
+    gap: 4px;
+  }
+  .star-btn {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 2px;
+    transition: transform 0.15s, filter 0.15s;
+    filter: grayscale(1) brightness(0.4);
+    line-height: 1;
+  }
+  .star-btn:hover { transform: scale(1.25); }
+  .star-btn.active {
+    filter: none;
+    animation: star-pop 0.3s ease;
+  }
+  @keyframes star-pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+  }
+  .stars-display {
+    font-size: 0.72rem;
+    color: var(--gold);
+    font-weight: 600;
+    margin-left: 4px;
+    min-width: 28px;
+  }
+
+  .comment-section { margin-top: 8px; }
+  .comment-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white-faint);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .comment-input {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    padding: 10px 12px;
+    resize: vertical;
+    min-height: 60px;
+    max-height: 150px;
+    transition: border-color 0.2s;
+    line-height: 1.45;
+  }
+  .comment-input::placeholder { color: var(--white-faint); }
+  .comment-input:focus {
+    outline: none;
+    border-color: var(--grass-light);
+    background: rgba(255,255,255,0.08);
+  }
+  .comment-saved {
+    font-size: 0.68rem;
+    color: var(--check-green);
+    margin-top: 4px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    height: 16px;
+  }
+  .comment-saved.show { opacity: 1; }
+
+  .star-summary {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    margin-top: 4px;
+  }
+  .star-summary .star-mini { font-size: 0.7rem; filter: none; }
+  .star-summary .star-mini.off { filter: grayscale(1) brightness(0.4); }
+  .star-summary-text { color: var(--gold); font-weight: 600; margin-left: 2px; }
+  .stadium-card:not(.expanded) .star-summary.has-rating { display: flex; }
+
+  .comment-preview {
+    display: none;
+    font-size: 0.7rem;
+    color: var(--white-dim);
+    margin-top: 3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+  .comment-preview::before { content: '💬 '; }
+  .stadium-card:not(.expanded) .comment-preview.has-comment { display: block; }
+
+  /* Stat: Avg rating in sidebar */
+  .sidebar-stat-val.rating-color { color: var(--gold); }
+
+  .stadium-capacity-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.04);
+  }
+  .stadium-capacity-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--grass), var(--grass-light));
+    border-radius: 0 0 12px 12px;
+    transition: width 0.4s;
+  }
+  .stadium-card.visited .stadium-capacity-fill {
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  }
+
+  /* ========== CURIOSITY POPUP ========== */
+  .popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+  }
+  .popup-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .popup-card {
+    background: linear-gradient(145deg, #0d3b13 0%, #1b5e20 50%, #0d3b13 100%);
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    max-width: 420px;
+    width: 100%;
+    padding: 0;
+    position: relative;
+    box-shadow: 0 8px 50px rgba(0,0,0,0.6), 0 0 40px var(--gold-glow);
+    transform: scale(0.85) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+  }
+  .popup-overlay.active .popup-card {
+    transform: scale(1) translateY(0);
+  }
+  .popup-header {
+    background: rgba(0,0,0,0.25);
+    padding: 20px 24px 14px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .popup-header .popup-icon {
+    font-size: 2.4rem;
+    display: block;
+    margin-bottom: 6px;
+    animation: popup-bounce 0.6s 0.3s ease both;
+  }
+  @keyframes popup-bounce {
+    0% { transform: scale(0) rotate(-20deg); }
+    60% { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .popup-header h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gold);
+  }
+  .popup-header .popup-subtitle {
+    font-size: 0.78rem;
+    color: var(--white-dim);
+    margin-top: 2px;
+  }
+  .popup-body {
+    padding: 20px 24px;
+  }
+  .popup-curiosity-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .popup-curiosity-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--white);
+  }
+  .popup-close {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: rgba(255,213,79,0.12);
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: var(--gold);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .popup-close:hover { background: rgba(255,213,79,0.2); }
+
+  @media (max-width: 768px) {
+    .popup-card { max-width: 340px; }
+    .popup-header h3 { font-size: 1.05rem; }
+    .popup-curiosity-text { font-size: 0.85rem; }
+  }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    text-align: center;
+    padding: 24px 28px 32px;
+    font-size: 0.7rem;
+    color: var(--white-faint);
+    border-top: 1px solid var(--card-border);
+  }
+
+  /* ========== TOAST ========== */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--pitch-dark);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    z-index: 999;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.5), 0 0 20px var(--gold-glow);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.badge-toast {
+    background: linear-gradient(135deg, #1b5e20, #2e7d32);
+    border-color: var(--gold);
+  }
+
+  /* ========== CELEBRATION ========== */
+  .celebration {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    display: none;
+  }
+  .celebration.active { display: block; }
+  .confetti {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    animation: confetti-fall 1.6s ease-in forwards;
+  }
+  @keyframes confetti-fall {
+    0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg) scale(0.5); opacity: 0; }
+  }
+
+  /* ========== OVERLAY (mobile) ========== */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 90;
+  }
+  .sidebar-overlay.active { display: block; }
+
+  /* ========== MOBILE ========== */
+  @media (max-width: 768px) {
+    .sidebar {
+      transform: translateX(-100%);
+    }
+    .sidebar.open {
+      transform: translateX(0);
+    }
+    .main {
+      margin-left: 0;
+    }
+    .hamburger { display: block; }
+    .main-header { padding: 12px 16px; }
+    .main-header h2 { font-size: 1rem; }
+    .filter-pills { display: none; }
+    .stadium-list { padding: 14px 16px 30px; }
+    .stadium-card { padding: 14px; gap: 10px; }
+    .stadium-name { font-size: 0.95rem; }
+    .stadium-meta { gap: 8px; font-size: 0.72rem; }
+    .check-btn { width: 32px; height: 32px; min-width: 32px; }
+    .country-block-header { margin-bottom: 10px; }
+    .country-block { margin-bottom: 20px; }
+    .footer { padding: 20px 16px; }
+    .star-btn { font-size: 1.5rem; padding: 4px; }
+    .stars-section { flex-wrap: wrap; gap: 6px; }
+    .comment-input { font-size: 0.85rem; min-height: 70px; }
+  }
+
+  @media (max-width: 380px) {
+    .stadium-meta { flex-direction: column; gap: 2px; }
+    .sidebar-logo h1 { font-size: 1.1rem; }
+  }
+
+  /* ========== SCROLLBAR ========== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+</style>
+</head>
+<body>
+
+<div class="pitch-bg">
+  <div class="pitch-line-h"></div>
+</div>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">⚽</span>
+      <h1>Guia de Estádios<br>do Dudu</h1>
+      <p>Americas Edition</p>
+    </div>
+
+    <div class="sidebar-stats">
+      <div class="sidebar-stat">
+        <div class="sidebar-stat-val green" id="visitedCount">0</div>
+        <div class="sidebar-stat-label">Visitados</div>
+      </div>
+      <div class="sidebar-stat">
+        <div class="sidebar-stat-val" id="totalCount">0</div>
+        <div class="sidebar-stat-label">Total</div>
+      </div>
+      <div class="sidebar-stat">
+        <div class="sidebar-stat-val" id="badgeCount" style="color:var(--gold)">0</div>
+        <div class="sidebar-stat-label">Conquistas</div>
+      </div>
+      <div class="sidebar-stat">
+        <div class="sidebar-stat-val" style="color:var(--white-dim)" id="countriesCount">0</div>
+        <div class="sidebar-stat-label">Países</div>
+      </div>
+      <div class="sidebar-stat" style="grid-column: 1 / -1;">
+        <div class="sidebar-stat-val rating-color" id="avgRating">—</div>
+        <div class="sidebar-stat-label">Nota Média</div>
+      </div>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <div class="progress-text" id="progressText">0 de 0 — 0%</div>
+    </div>
+
+    <div class="sidebar-nav-title">Filtros</div>
+    <div class="sidebar-nav" id="filtersNav">
+      <button class="nav-item active" data-filter="all">
+        <span class="nav-flag">🏟️</span> Todos
+      </button>
+      <button class="nav-item" data-filter="visited">
+        <span class="nav-flag">✅</span> Visitados
+      </button>
+      <button class="nav-item" data-filter="pending">
+        <span class="nav-flag">⬜</span> Pendentes
+      </button>
+      <div class="nav-divider"></div>
+    </div>
+
+    <div class="sidebar-nav-title">Países</div>
+    <div class="sidebar-nav" id="countriesNav"></div>
+
+    <div class="sidebar-badges">
+      <h4>Conquistas</h4>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="main-header">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+      <h2 id="mainTitle">Todos os Estádios</h2>
+      <div class="filter-pills">
+        <button class="pill active" data-filter="all">Todos</button>
+        <button class="pill" data-filter="visited">Visitados</button>
+        <button class="pill" data-filter="pending">Pendentes</button>
+      </div>
+    </div>
+
+    <div class="stadium-list" id="stadiumList"></div>
+
+    <div class="footer">
+      Guia de Estádios do Dudu — Americas Edition<br>
+      Clique no círculo para marcar como visitado. Toque no card para avaliar e comentar.
+    </div>
+  </main>
+
+</div>
+
+<div class="popup-overlay" id="popupOverlay" onclick="closePopup()">
+  <div class="popup-card" onclick="event.stopPropagation()">
+    <div class="popup-header">
+      <span class="popup-icon" id="popupIcon">⚽</span>
+      <h3 id="popupName">Estádio</h3>
+      <div class="popup-subtitle" id="popupSubtitle">Cidade, País</div>
+    </div>
+    <div class="popup-body">
+      <div class="popup-curiosity-label">💡 Você sabia?</div>
+      <div class="popup-curiosity-text" id="popupCuriosity"></div>
+    </div>
+    <button class="popup-close" onclick="closePopup()">Fechar</button>
+  </div>
+</div>
+
+<div class="celebration" id="celebration"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STADIUMS = [
+  // BRASIL
+  { id:"maracana", name:"Maracanã", city:"Rio de Janeiro", country:"Brasil", flag:"🇧🇷", capacity:78838, year:1950, teams:"Flamengo, Fluminense", region:"south", curiosity:"Palco de duas finais de Copa do Mundo (1950 e 2014). Já recebeu público recorde de quase 200 mil pessoas em 1950." },
+  { id:"morumbi", name:"Morumbis (Morumbi)", city:"São Paulo", country:"Brasil", flag:"🇧🇷", capacity:66795, year:1960, teams:"São Paulo FC", region:"south", curiosity:"Um dos maiores estádios privados do mundo. Já recebeu shows de Paul McCartney, Rolling Stones e U2." },
+  { id:"mineirao", name:"Mineirão", city:"Belo Horizonte", country:"Brasil", flag:"🇧🇷", capacity:61846, year:1965, teams:"Cruzeiro, Atlético-MG", region:"south", curiosity:"Palco do histórico 7x1 da semifinal da Copa de 2014, e também de grandes jogos do Cruzeiro e Atlético." },
+  { id:"beira-rio", name:"Beira-Rio", city:"Porto Alegre", country:"Brasil", flag:"🇧🇷", capacity:50128, year:1969, teams:"Internacional", region:"south", curiosity:"Localizado às margens do Rio Guaíba, foi sede da Copa do Mundo de 2014." },
+  { id:"arena-corinthians", name:"Neo Química Arena", city:"São Paulo", country:"Brasil", flag:"🇧🇷", capacity:47605, year:2014, teams:"Corinthians", region:"south", curiosity:"Construída para a abertura da Copa do Mundo de 2014. Também chamada de 'Itaquerão'." },
+  { id:"allianz-parque", name:"Allianz Parque", city:"São Paulo", country:"Brasil", flag:"🇧🇷", capacity:43713, year:2014, teams:"Palmeiras", region:"south", curiosity:"Uma das arenas mais modernas da América do Sul. Construída no terreno do antigo Palestra Itália." },
+  { id:"arena-gremio", name:"Arena do Grêmio", city:"Porto Alegre", country:"Brasil", flag:"🇧🇷", capacity:55662, year:2012, teams:"Grêmio", region:"south", curiosity:"Primeira arena padrão FIFA do Brasil. Substituiu o lendário Estádio Olímpico." },
+  { id:"castelao", name:"Castelão", city:"Fortaleza", country:"Brasil", flag:"🇧🇷", capacity:63903, year:1973, teams:"Ceará, Fortaleza", region:"south", curiosity:"O maior do Norte/Nordeste. Recebeu jogos da Copa de 2014 e da Copa das Confederações 2013." },
+
+  // ARGENTINA
+  { id:"monumental", name:"Estadio Monumental", city:"Buenos Aires", country:"Argentina", flag:"🇦🇷", capacity:84567, year:1938, teams:"River Plate", region:"south", curiosity:"Maior estádio da Argentina. Palco da final da Copa de 1978 e da Libertadores. Recentemente renovado." },
+  { id:"bombonera", name:"La Bombonera", city:"Buenos Aires", country:"Argentina", flag:"🇦🇷", capacity:54000, year:1940, teams:"Boca Juniors", region:"south", curiosity:"Um dos estádios com atmosfera mais intensa do mundo. Sua arquibancada vertical 'treme' literalmente nos jogos." },
+  { id:"unico-lp", name:"Estadio Único Diego Maradona", city:"La Plata", country:"Argentina", flag:"🇦🇷", capacity:53000, year:2003, teams:"Estudiantes, Gimnasia", region:"south", curiosity:"Projetado por Roberto Ferreira, tem formato de bola de futebol quando visto de cima." },
+  { id:"kempes", name:"Estadio Mario Alberto Kempes", city:"Córdoba", country:"Argentina", flag:"🇦🇷", capacity:57000, year:1978, teams:"Talleres, Belgrano", region:"south", curiosity:"Segundo maior da Argentina. Recebeu jogos da Copa América e Rugby Championship." },
+
+  // URUGUAI
+  { id:"centenario", name:"Estadio Centenário", city:"Montevidéu", country:"Uruguai", flag:"🇺🇾", capacity:60235, year:1930, teams:"Seleção do Uruguai, Peñarol", region:"south", curiosity:"Monumento Histórico do Futebol Mundial pela FIFA. Palco da primeira final de Copa do Mundo em 1930." },
+
+  // COLÔMBIA
+  { id:"metropolitano-barranquilla", name:"Estadio Metropolitano", city:"Barranquilla", country:"Colômbia", flag:"🇨🇴", capacity:46788, year:1986, teams:"Junior de Barranquilla, Seleção da Colômbia", region:"south", curiosity:"A 'fortaleza' da seleção colombiana — quase imbatível aqui nas Eliminatórias." },
+  { id:"campin", name:"El Campín", city:"Bogotá", country:"Colômbia", flag:"🇨🇴", capacity:36343, year:1938, teams:"Millonarios, Santa Fe", region:"south", curiosity:"A 2.600m de altitude, é um dos estádios mais altos do futebol profissional mundial." },
+
+  // CHILE
+  { id:"nacional-chile", name:"Estadio Nacional Julio Martínez", city:"Santiago", country:"Chile", flag:"🇨🇱", capacity:48665, year:1938, teams:"Seleção do Chile", region:"south", curiosity:"Palco da final da Copa do Mundo de 1962. Também foi usado como campo de detenção durante o golpe de 1973." },
+
+  // PERU
+  { id:"nacional-peru", name:"Estadio Nacional de Lima", city:"Lima", country:"Peru", flag:"🇵🇪", capacity:50000, year:1952, teams:"Seleção do Peru, Universitario", region:"south", curiosity:"Cenário do pior desastre do futebol: em 1964, uma tragédia deixou mais de 300 mortos." },
+  { id:"monumental-peru", name:"Estadio Monumental 'U'", city:"Lima", country:"Peru", flag:"🇵🇪", capacity:80093, year:2000, teams:"Universitario", region:"south", curiosity:"Maior estádio do Peru e um dos maiores das Américas." },
+
+  // EQUADOR
+  { id:"monumental-ecuador", name:"Estadio Monumental Banco Pichincha", city:"Guayaquil", country:"Equador", flag:"🇪🇨", capacity:57267, year:1988, teams:"Barcelona SC", region:"south", curiosity:"Maior estádio do Equador. A torcida do Barcelona SC é famosa pelo caldeirão que cria aqui." },
+
+  // PARAGUAI
+  { id:"defensores", name:"Estadio Defensores del Chaco", city:"Assunção", country:"Paraguai", flag:"🇵🇾", capacity:42354, year:1917, teams:"Seleção do Paraguai", region:"south", curiosity:"O mais antigo em uso contínuo no Paraguai. Sede clássica das Eliminatórias." },
+
+  // VENEZUELA
+  { id:"polideportivo-pueblo-nuevo", name:"Estadio Polideportivo de Pueblo Nuevo", city:"San Cristóbal", country:"Venezuela", flag:"🇻🇪", capacity:38755, year:2007, teams:"Deportivo Táchira", region:"south", curiosity:"Construído para a Copa América 2007, é o maior e mais moderno da Venezuela." },
+
+  // BOLÍVIA
+  { id:"hernando-siles", name:"Estadio Hernando Siles", city:"La Paz", country:"Bolívia", flag:"🇧🇴", capacity:42000, year:1931, teams:"Bolívar, The Strongest, Seleção da Bolívia", region:"south", curiosity:"A 3.637m de altitude! A FIFA chegou a proibir jogos aqui pela altitude extrema, mas voltou atrás." },
+
+  // MÉXICO
+  { id:"azteca", name:"Estadio Azteca", city:"Cidade do México", country:"México", flag:"🇲🇽", capacity:87523, year:1966, teams:"Club América, Seleção do México", region:"north", curiosity:"Único estádio a sediar TRÊS finais de Copa do Mundo (1970, 1986 e 2026). Palco do 'Gol do Século' de Maradona." },
+  { id:"akron", name:"Estadio Akron", city:"Guadalajara", country:"México", flag:"🇲🇽", capacity:49850, year:2010, teams:"Chivas", region:"north", curiosity:"Design vulcânico impressionante. Construído parcialmente abaixo do nível do solo." },
+  { id:"bbva", name:"Estadio BBVA", city:"Monterrey", country:"México", flag:"🇲🇽", capacity:53500, year:2015, teams:"Rayados de Monterrey", region:"north", curiosity:"Considerado um dos estádios mais bonitos do mundo. Sede da Copa do Mundo 2026." },
+  { id:"universitario-mx", name:"Estadio Olímpico Universitario", city:"Cidade do México", country:"México", flag:"🇲🇽", capacity:63186, year:1952, teams:"Pumas UNAM", region:"north", curiosity:"Sede dos Jogos Olímpicos de 1968. Patrimônio da Humanidade pela UNESCO." },
+
+  // ESTADOS UNIDOS
+  { id:"rose-bowl", name:"Rose Bowl", city:"Pasadena, CA", country:"Estados Unidos", flag:"🇺🇸", capacity:92542, year:1922, teams:"Seleção dos EUA (histórico)", region:"north", curiosity:"Palco da final da Copa de 1994 (Brasil campeão) e de cinco Super Bowls." },
+  { id:"metlife", name:"MetLife Stadium", city:"East Rutherford, NJ", country:"Estados Unidos", flag:"🇺🇸", capacity:82500, year:2010, teams:"NY Giants, NY Jets (NFL)", region:"north", curiosity:"Palco da FINAL da Copa do Mundo 2026. O estádio mais caro já construído ($1.6 bilhão)." },
+  { id:"sofi", name:"SoFi Stadium", city:"Inglewood, CA", country:"Estados Unidos", flag:"🇺🇸", capacity:70240, year:2020, teams:"LA Rams, LA Chargers (NFL)", region:"north", curiosity:"Custou $5.5 bilhões — o mais caro do mundo. Sede da Copa 2026 e Olimpíadas 2028." },
+  { id:"at-t", name:"AT&T Stadium", city:"Arlington, TX", country:"Estados Unidos", flag:"🇺🇸", capacity:80000, year:2009, teams:"Dallas Cowboys (NFL)", region:"north", curiosity:"Telão de 49m de comprimento — um dos maiores do mundo. Sede da Copa 2026." },
+  { id:"hard-rock", name:"Hard Rock Stadium", city:"Miami, FL", country:"Estados Unidos", flag:"🇺🇸", capacity:65326, year:1987, teams:"Miami Dolphins (NFL), Inter Miami", region:"north", curiosity:"Casa do Inter Miami de Messi. Sede de Copa 2026, Super Bowls e Miami Open." },
+  { id:"mercedes-benz", name:"Mercedes-Benz Stadium", city:"Atlanta, GA", country:"Estados Unidos", flag:"🇺🇸", capacity:71000, year:2017, teams:"Atlanta United (MLS), Falcons (NFL)", region:"north", curiosity:"Teto retrátil em formato de pétalas. Famoso pelos preços acessíveis de comida." },
+  { id:"lumen-field", name:"Lumen Field", city:"Seattle, WA", country:"Estados Unidos", flag:"🇺🇸", capacity:69000, year:2002, teams:"Seattle Sounders (MLS), Seahawks", region:"north", curiosity:"Recorde Guinness de barulho de torcida (137.6 dB). Sede da Copa 2026." },
+
+  // CANADÁ
+  { id:"bmo-field", name:"BMO Field", city:"Toronto", country:"Canadá", flag:"🇨🇦", capacity:30991, year:2007, teams:"Toronto FC (MLS)", region:"north", curiosity:"Primeiro estádio específico para futebol no Canadá. Sede da Copa do Mundo 2026." },
+
+  // COSTA RICA
+  { id:"nacional-cr", name:"Estadio Nacional de Costa Rica", city:"San José", country:"Costa Rica", flag:"🇨🇷", capacity:35175, year:2011, teams:"Seleção da Costa Rica", region:"north", curiosity:"Construído com doação do governo da China. O mais moderno da América Central." },
+
+  // HONDURAS
+  { id:"olimpico-hn", name:"Estadio Olímpico Metropolitano", city:"San Pedro Sula", country:"Honduras", flag:"🇭🇳", capacity:40000, year:1997, teams:"Marathón, Seleção de Honduras", region:"north", curiosity:"Maior do país e fortaleza das Eliminatórias. O calor dificulta a vida dos visitantes." },
+];
+
+const MAX_CAPACITY = Math.max(...STADIUMS.map(s => s.capacity));
+
+const ACHIEVEMENTS = [
+  { id:"first", icon:"🎯", name:"Primeiro Check-in", desc:"Visite seu primeiro estádio", condition:(v)=>v>=1 },
+  { id:"five", icon:"⭐", name:"Mão Cheia", desc:"Visite 5 estádios", condition:(v)=>v>=5 },
+  { id:"ten", icon:"🔥", name:"Dupla Dezena", desc:"Visite 10 estádios", condition:(v)=>v>=10 },
+  { id:"twenty", icon:"💎", name:"Colecionador", desc:"Visite 20 estádios", condition:(v)=>v>=20 },
+  { id:"half", icon:"🏆", name:"Metade do Caminho", desc:"Visite metade dos estádios", condition:(v,t)=>v>=Math.ceil(t/2) },
+  { id:"all", icon:"👑", name:"Lenda", desc:"Visite todos os estádios", condition:(v,t)=>v>=t },
+  { id:"brasil", icon:"🇧🇷", name:"Rei do Brasil", desc:"Visite todos os estádios brasileiros", condition:(_,__,vis)=>STADIUMS.filter(s=>s.country==="Brasil").every(s=>vis.has(s.id)) },
+  { id:"argentina", icon:"🇦🇷", name:"Campeón", desc:"Visite todos os estádios argentinos", condition:(_,__,vis)=>STADIUMS.filter(s=>s.country==="Argentina").every(s=>vis.has(s.id)) },
+  { id:"south", icon:"🌎", name:"Sulamericano", desc:"Visite 10 estádios da Am. do Sul", condition:(_,__,vis)=>STADIUMS.filter(s=>s.region==="south"&&vis.has(s.id)).length>=10 },
+  { id:"north", icon:"🌍", name:"Norte-americano", desc:"Visite 5 estádios da Am. do Norte", condition:(_,__,vis)=>STADIUMS.filter(s=>s.region==="north"&&vis.has(s.id)).length>=5 },
+  { id:"multicountry", icon:"✈️", name:"Globetrotter", desc:"Visite estádios em 5 países", condition:(_,__,vis)=>{const c=new Set();STADIUMS.forEach(s=>{if(vis.has(s.id))c.add(s.country)});return c.size>=5} },
+  { id:"altitude", icon:"🏔️", name:"Alpinista", desc:"Visite Hernando Siles (3.637m)", condition:(_,__,vis)=>vis.has("hernando-siles") },
+  { id:"historic", icon:"📜", name:"Historiador", desc:"Visite Centenário, Maracanã e Azteca", condition:(_,__,vis)=>vis.has("centenario")&&vis.has("maracana")&&vis.has("azteca") },
+  { id:"worldcup2026", icon:"🏇", name:"Copa 2026", desc:"Visite 3+ sedes da Copa 2026", condition:(_,__,vis)=>{const w=["azteca","bbva","metlife","sofi","at-t","hard-rock","mercedes-benz","lumen-field","bmo-field","rose-bowl"];return w.filter(i=>vis.has(i)).length>=3} },
+];
+
+const COUNTRY_ORDER = ["Brasil","Argentina","Uruguai","Colômbia","Chile","Peru","Equador","Paraguai","Venezuela","Bolívia","México","Estados Unidos","Canadá","Costa Rica","Honduras"];
+
+// STATE
+let visitedSet = new Set();
+let visitDates = {};
+let ratings = {};
+let comments = {};
+let currentFilter = 'all';
+let currentCountry = null;
+let expandedCards = new Set();
+
+function loadState() {
+  try {
+    const s=window._stadiumState;
+    if(s){
+      visitedSet=new Set(s.visited||[]);
+      visitDates=s.dates||{};
+      ratings=s.ratings||{};
+      comments=s.comments||{};
+    }
+  } catch(e){}
+}
+function saveState() {
+  window._stadiumState = { visited:[...visitedSet], dates:visitDates, ratings:ratings, comments:comments };
+}
+
+function showToast(msg, type='') {
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast'+(type?' '+type:'');
+  setTimeout(()=>t.classList.add('show'),10);
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function celebrate() {
+  const el=document.getElementById('celebration');
+  el.classList.add('active');
+  el.innerHTML='';
+  const cols=['#ffd54f','#66bb6a','#4caf50','#fff','#ffb300','#81c784','#a5d6a7','#c8e6c9'];
+  for(let i=0;i<40;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'%';
+    c.style.background=cols[Math.floor(Math.random()*cols.length)];
+    c.style.animationDelay=Math.random()*0.8+'s';
+    el.appendChild(c);
+  }
+  setTimeout(()=>{el.classList.remove('active');el.innerHTML=''},2500);
+}
+
+function showCuriosityPopup(stadium) {
+  document.getElementById('popupIcon').textContent = stadium.flag;
+  document.getElementById('popupName').textContent = stadium.name;
+  document.getElementById('popupSubtitle').textContent = stadium.city + ', ' + stadium.country;
+  document.getElementById('popupCuriosity').textContent = stadium.curiosity;
+  // Reset animation
+  const icon = document.getElementById('popupIcon');
+  icon.style.animation = 'none';
+  void icon.offsetHeight;
+  icon.style.animation = '';
+  document.getElementById('popupOverlay').classList.add('active');
+}
+
+function closePopup() {
+  document.getElementById('popupOverlay').classList.remove('active');
+}
+
+function toggleVisit(id, e) {
+  if(e) e.stopPropagation();
+  if(visitedSet.has(id)){
+    visitedSet.delete(id);
+    delete visitDates[id];
+  } else {
+    visitedSet.add(id);
+    visitDates[id]=new Date().toLocaleDateString('pt-BR');
+    const st=STADIUMS.find(s=>s.id===id);
+    showToast('✓ '+st.name+' visitado!');
+    celebrate();
+    // Show curiosity popup after a brief moment
+    setTimeout(()=>{ showCuriosityPopup(st); }, 800);
+    // Check achievements after popup
+    setTimeout(()=>{
+      ACHIEVEMENTS.forEach(a=>{
+        if(a.condition(visitedSet.size,STADIUMS.length,visitedSet)){
+          const pv=new Set(visitedSet);pv.delete(id);
+          if(!a.condition(pv.size,STADIUMS.length,pv)){
+            showToast('🏆 Conquista: '+a.name+'!','badge-toast');
+          }
+        }
+      });
+    },3500);
+  }
+  saveState();
+  render();
+}
+
+function toggleExpand(id) {
+  const card=document.querySelector('[data-id="'+id+'"]');
+  if(card) {
+    card.classList.toggle('expanded');
+    if(card.classList.contains('expanded')) expandedCards.add(id);
+    else expandedCards.delete(id);
+  }
+}
+
+function setRating(id, stars, e) {
+  if(e) e.stopPropagation();
+  // Toggle off if same rating clicked
+  if(ratings[id]===stars) { delete ratings[id]; }
+  else { ratings[id]=stars; }
+  saveState();
+  renderStars(id);
+  updateAvgRating();
+}
+
+function renderStars(id) {
+  const row=document.querySelector('[data-stars="'+id+'"]');
+  const display=document.querySelector('[data-stars-display="'+id+'"]');
+  const summary=document.querySelector('[data-star-summary="'+id+'"]');
+  if(!row) return;
+  const r=ratings[id]||0;
+  row.querySelectorAll('.star-btn').forEach((btn,i)=>{
+    btn.classList.toggle('active',i<r);
+  });
+  if(display) display.textContent=r>0?r+'/5':'';
+  if(summary){
+    summary.className='star-summary'+(r>0?' has-rating':'');
+    let miniHtml='';
+    for(let i=1;i<=5;i++) miniHtml+='<span class="star-mini'+(i>r?' off':'')+'">★</span>';
+    if(r>0) miniHtml+='<span class="star-summary-text">'+r+'/5</span>';
+    summary.innerHTML=miniHtml;
+  }
+}
+
+function updateAvgRating() {
+  const vals=Object.values(ratings);
+  const el=document.getElementById('avgRating');
+  if(vals.length===0){ el.textContent='—'; return; }
+  const avg=(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1);
+  el.textContent=avg+'★';
+}
+
+let commentTimers = {};
+function onCommentInput(id, e) {
+  if(e) e.stopPropagation();
+  const val=e.target.value;
+  comments[id]=val;
+  // Update preview
+  const preview=document.querySelector('[data-comment-preview="'+id+'"]');
+  if(preview){
+    preview.textContent=val;
+    preview.className='comment-preview'+(val.trim()?' has-comment':'');
+  }
+  // Debounce save
+  clearTimeout(commentTimers[id]);
+  commentTimers[id]=setTimeout(()=>{
+    saveState();
+    const saved=document.querySelector('[data-comment-saved="'+id+'"]');
+    if(saved){ saved.classList.add('show'); setTimeout(()=>saved.classList.remove('show'),1500); }
+  },600);
+}
+
+function onCommentClick(e) { e.stopPropagation(); }
+
+function setFilter(filter, countryName) {
+  currentFilter=filter;
+  currentCountry=countryName||null;
+  // Update sidebar nav
+  document.querySelectorAll('#filtersNav .nav-item, #countriesNav .nav-item').forEach(b=>b.classList.remove('active'));
+  if(countryName){
+    const btn=document.querySelector('[data-country="'+countryName+'"]');
+    if(btn)btn.classList.add('active');
+  } else {
+    const btn=document.querySelector('[data-filter="'+filter+'"]');
+    if(btn) btn.classList.add('active');
+  }
+  // Update pills
+  document.querySelectorAll('.pill').forEach(b=>{
+    b.classList.remove('active');
+    if(!countryName && b.dataset.filter===filter) b.classList.add('active');
+  });
+  // Update title
+  const titles = { all:'Todos os Estádios', visited:'Estádios Visitados', pending:'Estádios Pendentes' };
+  document.getElementById('mainTitle').textContent = countryName || titles[filter] || 'Todos os Estádios';
+  render();
+  closeSidebar();
+}
+
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('active');
+}
+
+function render() {
+  const total=STADIUMS.length;
+  const visited=visitedSet.size;
+  const pct=Math.round((visited/total)*100);
+
+  document.getElementById('visitedCount').textContent=visited;
+  document.getElementById('totalCount').textContent=total;
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressText').textContent=visited+' de '+total+' — '+pct+'%';
+
+  const countriesVisited=new Set();
+  STADIUMS.forEach(s=>{if(visitedSet.has(s.id))countriesVisited.add(s.country)});
+  document.getElementById('countriesCount').textContent=countriesVisited.size;
+
+  // Badges
+  let unlockedCount=0;
+  document.getElementById('badgeGrid').innerHTML=ACHIEVEMENTS.map(a=>{
+    const u=a.condition(visited,total,visitedSet);
+    if(u)unlockedCount++;
+    return '<div class="badge '+(u?'unlocked':'')+'" title="'+a.desc+'"><div class="badge-tooltip">'+(u?'✓ ':'')+a.name+'</div>'+a.icon+'</div>';
+  }).join('');
+  document.getElementById('badgeCount').textContent=unlockedCount;
+
+  // Countries nav
+  const countryStats={};
+  STADIUMS.forEach(s=>{
+    if(!countryStats[s.country]) countryStats[s.country]={flag:s.flag,total:0,visited:0};
+    countryStats[s.country].total++;
+    if(visitedSet.has(s.id)) countryStats[s.country].visited++;
+  });
+  document.getElementById('countriesNav').innerHTML=COUNTRY_ORDER.map(c=>{
+    const st=countryStats[c];
+    if(!st)return '';
+    const isActive=currentCountry===c?'active':'';
+    return '<button class="nav-item '+isActive+'" data-country="'+c+'" onclick="setFilter(\'country\',\''+c+'\')"><span class="nav-flag">'+st.flag+'</span>'+c+'<span class="nav-count">'+st.visited+'/'+st.total+'</span></button>';
+  }).join('');
+
+  // Filter stadiums
+  let filtered=STADIUMS;
+  if(currentFilter==='visited') filtered=STADIUMS.filter(s=>visitedSet.has(s.id));
+  else if(currentFilter==='pending') filtered=STADIUMS.filter(s=>!visitedSet.has(s.id));
+  else if(currentFilter==='country'&&currentCountry) filtered=STADIUMS.filter(s=>s.country===currentCountry);
+
+  // Group by country
+  const groups={};
+  filtered.forEach(s=>{
+    if(!groups[s.country]) groups[s.country]={flag:s.flag,stadiums:[]};
+    groups[s.country].stadiums.push(s);
+  });
+
+  let html='';
+  COUNTRY_ORDER.forEach(c=>{
+    const g=groups[c];
+    if(!g)return;
+    const cv=g.stadiums.filter(s=>visitedSet.has(s.id)).length;
+    html+='<div class="country-block" id="country-'+c.replace(/\s/g,'-')+'">';
+    html+='<div class="country-block-header"><span class="country-block-flag">'+g.flag+'</span><span class="country-block-name">'+c+'</span><span class="country-block-counter"><span>'+cv+'</span>/'+g.stadiums.length+'</span></div>';
+
+    g.stadiums.forEach(s=>{
+      const isV=visitedSet.has(s.id);
+      const capPct=Math.round((s.capacity/MAX_CAPACITY)*100);
+      const r=ratings[s.id]||0;
+      const cmt=comments[s.id]||'';
+      const isExpanded=expandedCards.has(s.id);
+      html+='<div class="stadium-card '+(isV?'visited':'')+(isExpanded?' expanded':'')+'" data-id="'+s.id+'" onclick="toggleExpand(\''+s.id+'\')">';
+      html+='<div class="check-btn" onclick="toggleVisit(\''+s.id+'\',event)">'+(isV?'✓':'')+'</div>';
+      html+='<div class="stadium-info">';
+      html+='<div class="stadium-name">'+s.name+'</div>';
+      html+='<div class="stadium-meta"><span>📍 '+s.city+'</span><span>👥 '+s.capacity.toLocaleString('pt-BR')+'</span><span>📅 '+s.year+'</span></div>';
+      html+='<div class="stadium-teams">⚽ '+s.teams+'</div>';
+
+      // Star summary (visible when collapsed, only if has rating)
+      let summaryStars='';
+      for(let i=1;i<=5;i++) summaryStars+='<span class="star-mini'+(i>r?' off':'')+'">★</span>';
+      if(r>0) summaryStars+='<span class="star-summary-text">'+r+'/5</span>';
+      html+='<div class="star-summary'+(r>0?' has-rating':'')+'" data-star-summary="'+s.id+'">'+summaryStars+'</div>';
+
+      // Comment preview (visible when collapsed, only if has comment)
+      html+='<div class="comment-preview'+(cmt.trim()?' has-comment':'')+'" data-comment-preview="'+s.id+'">'+cmt+'</div>';
+
+      html+='<div class="stadium-curiosity">💡 '+s.curiosity+'</div>';
+      if(isV) html+='<div class="visit-date-label">✓ Visitado em '+(visitDates[s.id]||'—')+'</div>';
+
+      // Interactive section (visible when expanded)
+      html+='<div class="stadium-interactive">';
+      // Stars
+      html+='<div class="stars-section">';
+      html+='<span class="stars-label">Sua nota</span>';
+      html+='<div class="stars-row" data-stars="'+s.id+'">';
+      for(let i=1;i<=5;i++){
+        html+='<button class="star-btn'+(i<=r?' active':'')+'" onclick="setRating(\''+s.id+'\','+i+',event)">★</button>';
+      }
+      html+='</div>';
+      html+='<span class="stars-display" data-stars-display="'+s.id+'">'+(r>0?r+'/5':'')+'</span>';
+      html+='</div>';
+      // Comment
+      html+='<div class="comment-section">';
+      html+='<label class="comment-label">Seu comentário</label>';
+      html+='<textarea class="comment-input" placeholder="Como foi a experiência? O que achou do estádio, da torcida, do acesso..." onclick="onCommentClick(event)" oninput="onCommentInput(\''+s.id+'\',event)">'+cmt+'</textarea>';
+      html+='<div class="comment-saved" data-comment-saved="'+s.id+'">✓ Salvo</div>';
+      html+='</div>';
+      html+='</div>'; // end interactive
+
+      html+='</div>'; // end stadium-info
+      html+='<div class="stadium-capacity-bar"><div class="stadium-capacity-fill" style="width:'+capPct+'%"></div></div>';
+      html+='</div>'; // end card
+    });
+
+    html+='</div>';
+  });
+
+  if(filtered.length===0){
+    html='<div style="text-align:center;padding:60px 20px;color:var(--white-faint)"><p style="font-size:1.2rem;margin-bottom:8px">🏇</p><p>Nenhum estádio encontrado neste filtro.</p></div>';
+  }
+
+  document.getElementById('stadiumList').innerHTML=html;
+  updateAvgRating();
+}
+
+// Sidebar toggle (mobile)
+document.getElementById('hamburgerBtn').addEventListener('click',()=>{
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('active');
+});
+document.getElementById('sidebarOverlay').addEventListener('click',closeSidebar);
+
+// Sidebar filter buttons
+document.querySelectorAll('#filtersNav .nav-item').forEach(btn=>{
+  btn.addEventListener('click',()=>setFilter(btn.dataset.filter));
+});
+
+// Desktop pills
+document.querySelectorAll('.pill').forEach(btn=>{
+  btn.addEventListener('click',()=>setFilter(btn.dataset.filter));
+});
+
+// Init
+loadState();
+render();
+</script>
+</body>
+</html>
